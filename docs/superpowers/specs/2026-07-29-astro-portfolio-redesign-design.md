@@ -211,7 +211,7 @@ Required content:
   - Docker Compose and Dokploy deployment surface
   - Backend, frontend, service-level authentication, and browser test coverage
 - Contribution label: "Product design · full-stack engineering · data analysis · deployment"
-- Visual source: capture a real correlated-channel and estimated-power view from the application's test environment using a non-sensitive sample log.
+- Visual source: generate a deterministic evidence capture with ECharts 6.1.0, the non-sensitive `sample_pull.csv` fixture values, and the actual Analyze-route labels for correlated channels, estimated power, peak boost, and virtual dyno.
 - Image alt text: "Cobb Log Analyzer charts correlating vehicle channels with estimated power and knock indicators."
 
 All power figures are labeled as estimates. The portfolio must not imply that the output is dyno-certified or a substitute for professional tuning judgment.
@@ -361,12 +361,12 @@ A build-time assertion rejects empty required strings, empty flagship evidence l
 
 Implementation copies approved assets into this repository under:
 
-- `public/images/erick/`
-- `public/images/projects/finbutler/`
-- `public/images/projects/peqa/`
-- `public/images/projects/cobb-log-analyzer/`
-- `public/images/projects/supporting-systems/`
-- `public/images/projects/archive/`
+- `src/assets/images/erick/`
+- `src/assets/images/projects/finbutler/`
+- `src/assets/images/projects/peqa/`
+- `src/assets/images/projects/cobb-log-analyzer/`
+- `src/assets/images/projects/supporting-systems/`
+- `src/assets/images/projects/archive/`
 
 The built portfolio must not depend on sibling repositories at runtime. Sibling repositories are source references only.
 
