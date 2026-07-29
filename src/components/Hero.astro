@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/images/erick/portrait.jpg';
+import type { PortfolioData } from '../data/portfolio';
+
+interface Props {
+  profile: PortfolioData['profile'];
+}
+
+const { profile } = Astro.props;
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__grid shell">
+    <div class="hero__copy">
+      <p class="eyebrow">{profile.location} · Builder-leader</p>
+      <h1 id="hero-title">{profile.headline}</h1>
+      <p class="hero__introduction">{profile.introduction}</p>
+      <p class="hero__roles">{profile.roles}</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#work">View selected work</a>
+        <a class="button" href="#contact">Start a conversation</a>
+      </div>
+    </div>
+    <figure class="hero__portrait">
+      <Image
+        src={portrait}
+        alt="Portrait of Erick Agrazal"
+        widths={[320, 480, 640]}
+        sizes="(max-width: 55rem) 75vw, 30vw"
+        loading="eager"
+      />
+      <figcaption>{profile.roles}</figcaption>
+    </figure>
+  </div>
+</section>

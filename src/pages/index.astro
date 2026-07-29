@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { portfolioData } from '../data/portfolio';
 
 const title = 'Erick Agrazal · Engineering leader and product builder';
 const description =
@@ -8,9 +11,12 @@ const description =
 
 <BaseLayout {title} {description}>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header aria-label="Primary"></header>
+  <SiteHeader />
   <main id="main">
-    <h1>I lead engineering teams and build agent-native products.</h1>
+    <Hero profile={portfolioData.profile} />
+    <section id="work"></section>
+    <section id="experience"></section>
+    <section id="contact"></section>
   </main>
   <footer></footer>
 </BaseLayout>

@@ -32,3 +32,24 @@ test('ships canonical metadata and semantic landmarks', async ({ page }) => {
   await expect(page.getByRole('main')).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeAttached();
 });
+
+test('provides keyboard-ready navigation and hero actions', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveAttribute(
+    'href',
+    '#main',
+  );
+  await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View selected work' })).toHaveAttribute(
+    'href',
+    '#work',
+  );
+  await expect(page.getByRole('link', { name: 'Start a conversation' })).toHaveAttribute(
+    'href',
+    '#contact',
+  );
+  await expect(page.locator('.hero__roles')).toHaveText(
+    'Director of Engineering · Product builder · Professor',
+  );
+});
