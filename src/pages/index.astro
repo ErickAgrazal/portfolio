@@ -1,12 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import ProjectCaseStudy from '../components/ProjectCaseStudy.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import cobbImage from '../assets/images/projects/cobb-log-analyzer/analyze.png';
+import finbutlerImage from '../assets/images/projects/finbutler/overview.png';
+import peqaImage from '../assets/images/projects/peqa/identity.png';
 import { portfolioData } from '../data/portfolio';
 
 const title = 'Erick Agrazal · Engineering leader and product builder';
 const description =
   'Engineering leader, product builder, and professor in Panama. Building agent-native products, reliable platforms, and teams that move with rigor.';
+const projectImages = {
+  finbutler: finbutlerImage,
+  peqa: peqaImage,
+  cobb: cobbImage,
+};
 ---
 
 <BaseLayout {title} {description}>
@@ -14,7 +23,22 @@ const description =
   <SiteHeader />
   <main id="main">
     <Hero profile={portfolioData.profile} />
-    <section id="work"></section>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <header class="work__header shell">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="work-title">Systems built for real handoffs.</h2>
+        <p>Three projects show product, platform, and domain depth without invented metrics.</p>
+      </header>
+      <div class="work__projects shell">
+        {portfolioData.flagships.map((project, index) => (
+          <ProjectCaseStudy
+            project={project}
+            image={projectImages[project.visualId]}
+            index={index}
+          />
+        ))}
+      </div>
+    </section>
     <section id="experience"></section>
     <section id="contact"></section>
   </main>

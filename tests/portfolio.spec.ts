@@ -132,3 +132,45 @@ test('keeps the highest-ratio section active across observer callbacks', async (
     'location',
   );
 });
+
+test('renders three evidence-led flagship projects', async ({ page }) => {
+  await page.goto('/');
+  const work = page.getByRole('region', { name: 'Systems built for real handoffs.' });
+
+  await expect(work.getByRole('heading', { name: 'FinButler' })).toBeVisible();
+  await expect(work.getByRole('heading', { name: 'PEQA.dev' })).toBeVisible();
+  await expect(work.getByRole('heading', { name: 'Cobb Log Analyzer' })).toBeVisible();
+  await expect(work.getByRole('link', { name: 'Visit FinButler' })).toHaveAttribute(
+    'href',
+    'https://finbutler.ai',
+  );
+  await expect(work.getByRole('link', { name: 'Visit PEQA.dev' })).toHaveAttribute(
+    'href',
+    'https://peqa.dev',
+  );
+  await expect(work.getByText('Private working product')).toBeVisible();
+  await expect(work.getByText(/All power figures are estimates/)).toBeVisible();
+});
+
+test('preserves flagship image aspect ratios on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const aspectRatios = await page.locator('.project__visual img').evaluateAll((images) =>
+    images.map((image) => {
+      const width = Number(image.getAttribute('width'));
+      const height = Number(image.getAttribute('height'));
+      const bounds = image.getBoundingClientRect();
+
+      return {
+        rendered: bounds.width / bounds.height,
+        intrinsic: width / height,
+      };
+    }),
+  );
+
+  expect(aspectRatios).toHaveLength(3);
+  for (const ratio of aspectRatios) {
+    expect(Math.abs(ratio.rendered - ratio.intrinsic)).toBeLessThan(0.02);
+  }
+});
