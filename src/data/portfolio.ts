@@ -216,7 +216,7 @@ export const portfolioData: PortfolioData = {
       contribution: 'Product design · Full-stack engineering · Data analysis · Deployment',
       visualId: 'cobb',
       imageAlt:
-        'Cobb Log Analyzer charts correlating vehicle channels with estimated power and knock indicators.',
+        'Cobb Log Analyzer charts comparing boost and mass airflow with estimated power and virtual dyno curves.',
     },
   ],
   supportingSystems: [

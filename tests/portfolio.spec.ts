@@ -136,6 +136,7 @@ test('keeps the highest-ratio section active across observer callbacks', async (
 test('renders three evidence-led flagship projects', async ({ page }) => {
   await page.goto('/');
   const work = page.getByRole('region', { name: 'Systems built for real handoffs.' });
+  const cobb = work.getByRole('article', { name: 'Cobb Log Analyzer' });
 
   await expect(work.getByRole('heading', { name: 'FinButler' })).toBeVisible();
   await expect(work.getByRole('heading', { name: 'PEQA.dev' })).toBeVisible();
@@ -150,6 +151,12 @@ test('renders three evidence-led flagship projects', async ({ page }) => {
   );
   await expect(work.getByText('Private working product')).toBeVisible();
   await expect(work.getByText(/All power figures are estimates/)).toBeVisible();
+  await expect(
+    cobb.getByRole('img', {
+      name: 'Cobb Log Analyzer charts comparing boost and mass airflow with estimated power and virtual dyno curves.',
+    }),
+  ).toBeVisible();
+  await expect(cobb.getByRole('link')).toHaveCount(0);
 });
 
 test('preserves flagship image aspect ratios on narrow screens', async ({ page }) => {
@@ -173,4 +180,15 @@ test('preserves flagship image aspect ratios on narrow screens', async ({ page }
   for (const ratio of aspectRatios) {
     expect(Math.abs(ratio.rendered - ratio.intrinsic)).toBeLessThan(0.02);
   }
+});
+
+test('does not overflow at 320 pixels', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/');
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+
+  expect(overflow).toBeLessThanOrEqual(1);
 });
