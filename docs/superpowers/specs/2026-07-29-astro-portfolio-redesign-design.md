@@ -12,14 +12,14 @@
 
 Replace the legacy Bootstrap and jQuery portfolio with a custom Astro site that presents Erick Agrazal as a builder-leader: an engineering director, hands-on product builder, founder, and professor.
 
-FinButler and PEQA.dev are the two flagship personal projects. Existing portfolio projects remain available as a compact earlier-work archive. The result must feel specific to Erick, Panama, and the systems he builds, while avoiding the visual and verbal patterns commonly associated with generated AI portfolios.
+FinButler, PEQA.dev, and Cobb Log Analyzer are the three flagship personal projects. PEQA OS and the combined Agentic Reviewer plus Tunnel Service story provide supporting evidence of agentic delivery and infrastructure work. Existing portfolio projects remain available as a compact earlier-work archive. The result must feel specific to Erick, Panama, and the systems he builds, while avoiding the visual and verbal patterns commonly associated with generated AI portfolios.
 
 ## Success Criteria
 
 The finished portfolio must:
 
 1. Explain Erick's builder-leader identity within the first viewport.
-2. Treat FinButler and PEQA.dev as evidence-led case studies, not generic project cards.
+2. Treat FinButler, PEQA.dev, and Cobb Log Analyzer as evidence-led case studies, not generic project cards.
 3. Make engineering leadership and university teaching legible without reproducing a long resume.
 4. Preserve the existing earlier projects in a compact archive.
 5. Use custom Astro components and generate a static site with no client framework.
@@ -63,7 +63,7 @@ The canal metaphor is limited to three structural moments:
 
 1. A restrained signal indicator in the header.
 2. The transition into selected work.
-3. The two flagship project divisions.
+3. The flagship project divisions.
 
 Other sections use normal language and conventional information hierarchy. The interface must not label every section as a flow, lock, gate, node, or system.
 
@@ -95,7 +95,8 @@ Signal orange remains below roughly 10 percent of the visible surface. No token 
 - Maximum content width: 88rem.
 - Desktop page margins: responsive clamp from 1.25rem to 3.5rem.
 - Hero: asymmetric text and portrait composition.
-- Selected work: two large evidence-led project divisions separated by full-width rules, not floating cards.
+- Selected work: three large evidence-led project divisions separated by full-width rules, not floating cards.
+- Supporting systems: one continuous ledger for PEQA OS and the Agentic Reviewer plus Tunnel Service system, not another card grid.
 - Operating statement: one concise statement plus three supporting practices.
 - Experience: compact chronological rows with leadership and teaching emphasized.
 - Earlier work: dense archive rows with progressive detail, not an identical card grid.
@@ -123,11 +124,15 @@ The single page uses this order:
 4. Selected work
    - FinButler
    - PEQA.dev
-5. Operating statement
-6. Experience and teaching
-7. Earlier-work archive
-8. Contact
-9. Footer
+   - Cobb Log Analyzer
+5. Supporting systems
+   - PEQA OS
+   - Agentic Reviewer plus Tunnel Service
+6. Operating statement
+7. Experience and teaching
+8. Earlier-work archive
+9. Contact
+10. Footer
 
 The header links to `#work`, `#experience`, and `#contact`. The logo or name returns to `#top`.
 
@@ -188,6 +193,66 @@ Required content:
 
 The case study must not imply client results or engagements that are not documented.
 
+### Cobb Log Analyzer Case Study
+
+Required content:
+
+- Label: "Personal product"
+- Name: Cobb Log Analyzer
+- Public URL: none. The repository is private and the portfolio must not render a dead source link.
+- Status label: "Private working product"
+- One-sentence description: "A full-stack workspace for uploading Cobb AccessPort CSV datalogs, correlating channels, flagging knock, and estimating wheel horsepower."
+- Problem: raw vehicle datalogs make it difficult to compare channels, identify risky events, and understand a clean pull without specialized analysis.
+- System: authenticated vehicle and log management, CSV ingestion, correlated charts, knock flags, airflow-based WHP estimates, inertial horsepower and torque curves, and deployment-ready services.
+- Evidence:
+  - TanStack Start frontend and FastAPI backend
+  - PostgreSQL persistence and Clerk authentication
+  - OpenAPI-generated TypeScript client
+  - Docker Compose and Dokploy deployment surface
+  - Backend, frontend, service-level authentication, and browser test coverage
+- Contribution label: "Product design · full-stack engineering · data analysis · deployment"
+- Visual source: capture a real correlated-channel and estimated-power view from the application's test environment using a non-sensitive sample log.
+- Image alt text: "Cobb Log Analyzer charts correlating vehicle channels with estimated power and knock indicators."
+
+All power figures are labeled as estimates. The portfolio must not imply that the output is dyno-certified or a substitute for professional tuning judgment.
+
+### Supporting Systems
+
+The supporting-systems section uses one continuous ledger with two distinct rows. It is visually quieter than the flagship case studies and does not repeat the full problem-system-evidence composition.
+
+#### PEQA OS
+
+- Label: "Agent delivery system"
+- Name: PEQA OS
+- Public URL: none. The repository is private.
+- Attribution: "Production adaptation of the OpenAI Symphony specification."
+- Reference URL: `https://github.com/openai/symphony`
+- Description: "An agentic delivery system that turns Linear work into isolated implementation runs, collects proof of work, and lands accepted changes through CI-gated automation."
+- Evidence:
+  - Linear work intake
+  - Isolated autonomous coding runs
+  - CI, review, complexity, and walkthrough evidence
+  - CI-gated merge handling with explicit no-check safeguards
+- Contribution label: "Adaptation · delivery architecture · release safety · operations"
+
+The attribution appears beside the description and must remain visible. The portfolio must not present the upstream Symphony specification as Erick's original work.
+
+#### Agentic Reviewer plus Tunnel Service
+
+- Label: "Agent infrastructure"
+- Name: Agentic Reviewer + Tunnel Service
+- Public URL: none. Both repositories are private.
+- Description: "A GitHub review service and self-hosted tunnel that connect pull-request events to multi-dimensional AI analysis and return actionable reviews through stable HTTPS endpoints."
+- System flow:
+  1. GitHub sends a pull-request webhook.
+  2. Agentic Reviewer queues and analyzes the diff for security, quality, performance, maintainability, and architecture.
+  3. The service posts line comments and a formal review summary.
+  4. Tunnel Service exposes trusted local or private services through authenticated WebSocket tunnels, stable subdomains, wildcard HTTPS, and automatic reconnects.
+- Contribution label: "Service architecture · GitHub integration · networking · deployment"
+- Visual treatment: render the four-step system flow as semantic HTML with restrained CSS rules and labels. Do not create a decorative SVG architecture illustration.
+
+The two repositories appear as one system story because the tunnel is enabling infrastructure for services such as the reviewer.
+
 ### Operating Statement
 
 Use one headline:
@@ -220,12 +285,9 @@ Preserve the existing projects:
 
 - SAP Reporter
 - Medical Provider
-- Reparaciones
 - Control EDS
-- Event Tracker and Crawler
 - Personal Portfolio
 - AskMe
-- RPC Feed
 
 Each archive row contains:
 
@@ -265,6 +327,7 @@ The site uses Astro static output with TypeScript strict mode and no React, Vue,
 | `src/components/SiteHeader.astro` | Skip link, name, section navigation, and signal indicator |
 | `src/components/Hero.astro` | Builder-leader positioning, portrait, and primary actions |
 | `src/components/ProjectCaseStudy.astro` | Render one evidence-led flagship project |
+| `src/components/SupportingSystems.astro` | Render the PEQA OS and Agentic Reviewer plus Tunnel Service ledger |
 | `src/components/OperatingStatement.astro` | Concise operating philosophy and three practices |
 | `src/components/ExperienceTimeline.astro` | Render leadership and teaching chronology |
 | `src/components/EarlierWorkArchive.astro` | Render compact native-details archive rows |
@@ -272,7 +335,7 @@ The site uses Astro static output with TypeScript strict mode and no React, Vue,
 | `src/components/SiteFooter.astro` | Copyright, location, and utility links |
 | `src/data/portfolio.ts` | Typed site, project, experience, archive, and contact content |
 | `src/styles/global.css` | Tokens, reset, typography, shared layout, focus, motion, and responsive rules |
-| `src/scripts/section-indicator.ts` | Optional progressive enhancement for the active header signal |
+| `src/scripts/section-indicator.ts` | Progressive enhancement for the active header signal |
 | `tests/portfolio.spec.ts` | Content, accessibility, responsive, metadata, and link smoke tests |
 
 Astro component styles may remain scoped when they are unique to one component. Tokens, typography, shared layout primitives, and responsive foundations belong in `global.css`.
@@ -283,13 +346,16 @@ Astro component styles may remain scoped when they are unique to one component. 
 
 - `SiteProfile`
 - `ProjectCaseStudy`
+- `SupportingSystem`
 - `ExperienceEntry`
 - `ArchiveProject`
 - `ContactDetails`
 
-Every flagship project requires a name, label, URL, summary, problem statement, system statement, evidence list, contribution label, image path, and image alt text.
+Every flagship project requires a name, label, status, summary, problem statement, system statement, evidence list, contribution label, image path, and image alt text. `publicUrl` is optional and appears only when a working public destination exists.
 
-A build-time assertion rejects empty required strings, empty flagship evidence lists, duplicate project IDs, non-HTTPS external project URLs, and missing image alt text.
+Every supporting system requires a name, label, status, description, contribution label, and either an evidence list or ordered system flow. `upstreamReferenceUrl` is optional, but its presence requires visible attribution copy.
+
+A build-time assertion rejects empty required strings, empty flagship evidence lists, duplicate project IDs, non-HTTPS external URLs when present, and missing image alt text. Supporting systems require visible attribution when their `upstreamReferenceUrl` field is present.
 
 ### Assets
 
@@ -298,6 +364,8 @@ Implementation copies approved assets into this repository under:
 - `public/images/erick/`
 - `public/images/projects/finbutler/`
 - `public/images/projects/peqa/`
+- `public/images/projects/cobb-log-analyzer/`
+- `public/images/projects/supporting-systems/`
 - `public/images/projects/archive/`
 
 The built portfolio must not depend on sibling repositories at runtime. Sibling repositories are source references only.
@@ -403,7 +471,7 @@ The final image must not copy source files, sibling repositories, `.agents`, `.s
 4. The page has no horizontal overflow at any tested viewport.
 5. Automated accessibility checks report no serious or critical violations.
 6. Every internal fragment link resolves to an existing ID.
-7. Required external project and contact links have valid HTTPS or mail/tel schemes.
+7. External project and contact links render only when configured and have valid HTTPS or mail/tel schemes.
 8. Every informative image has nonempty alt text and explicit dimensions.
 9. Metadata, canonical URL, Open Graph fields, and Person JSON-LD are present.
 10. The generated HTML contains no Bootstrap, jQuery, Font Awesome, Isotope, or Flexslider references.
@@ -415,6 +483,8 @@ Review the rendered site at phone, tablet, and desktop widths for:
 - Hero hierarchy and portrait crop
 - Project evidence readability
 - FinButler and PEQA brand continuity
+- Cobb Log Analyzer chart legibility and honest estimate labeling
+- Supporting-system attribution and flow clarity
 - Signal orange restraint
 - Section rhythm without repeated card grids
 - Keyboard focus visibility
