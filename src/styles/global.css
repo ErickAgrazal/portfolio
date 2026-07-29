@@ -424,6 +424,177 @@ a {
   background: var(--color-mist);
 }
 
+.supporting {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background: var(--color-paper);
+}
+
+.supporting__header {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.supporting__header > .eyebrow {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  padding-top: 0.7rem;
+}
+
+.supporting__header h2 {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(2.7rem, 5.2vw, 5.7rem);
+  font-weight: 760;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.supporting__header > p:last-child {
+  grid-column: 2;
+  max-width: 58ch;
+  margin: 1.35rem 0 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+}
+
+.supporting__ledger {
+  border-top: 1px solid var(--line);
+}
+
+.supporting__row {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.55fr) minmax(0, 1.45fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.supporting__label,
+.supporting__contribution {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.supporting__label {
+  color: var(--color-signal);
+}
+
+.supporting__identity h3 {
+  max-width: 12ch;
+  margin: 0.8rem 0 0;
+  font-size: clamp(1.8rem, 3.3vw, 3.4rem);
+  font-weight: 720;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.supporting__description,
+.operating__lead {
+  max-width: 61ch;
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  line-height: 1.45;
+  letter-spacing: -0.022em;
+}
+
+.supporting__attribution {
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+}
+
+.supporting__attribution a {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-signal);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.18em;
+}
+
+.supporting__evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem clamp(1.5rem, 4vw, 4rem);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.supporting__evidence li {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.supporting__flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0 0 0 1.4rem;
+}
+
+.supporting__flow li {
+  min-width: 0;
+  padding: 0.85rem 0.25rem 0 0.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.supporting__flow li::marker,
+.operating__practices li::marker {
+  color: var(--color-signal);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+.supporting__contribution {
+  margin-top: 2rem;
+  color: var(--color-muted);
+}
+
+.operating {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background: var(--color-gate);
+}
+
+.operating__grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 8vw, 9rem);
+  align-items: start;
+}
+
+.operating .eyebrow {
+  color: var(--color-ink);
+}
+
+.operating h2 {
+  max-width: 7ch;
+  margin: 0.8rem 0 0;
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.operating__practices {
+  display: grid;
+  gap: 0.8rem;
+  margin: 2rem 0 0;
+  padding: 0 0 0 1.5rem;
+}
+
+.operating__practices li {
+  padding-left: 0.25rem;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .project__visual:hover img {
     transform: scale(1.02);
@@ -474,6 +645,20 @@ a {
     column-gap: 1.5rem;
   }
 
+  .supporting__header {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+
+  .supporting__row,
+  .operating__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .supporting__row {
+    gap: 1.5rem;
+  }
+
   .project {
     grid-template-columns: 3rem minmax(0, 1fr);
   }
@@ -501,6 +686,30 @@ a {
   .work__header > .eyebrow {
     grid-row: auto;
     padding: 0 0 1.25rem;
+  }
+
+  .supporting__header {
+    grid-template-columns: 1fr;
+  }
+
+  .supporting__header > .eyebrow,
+  .supporting__header h2,
+  .supporting__header > p:last-child {
+    grid-column: 1;
+  }
+
+  .supporting__header > .eyebrow {
+    grid-row: auto;
+    padding: 0 0 1.25rem;
+  }
+
+  .supporting__evidence,
+  .supporting__flow {
+    grid-template-columns: 1fr;
+  }
+
+  .supporting__flow {
+    gap: 0.85rem;
   }
 
   .project {

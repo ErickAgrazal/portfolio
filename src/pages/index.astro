@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import OperatingStatement from '../components/OperatingStatement.astro';
 import ProjectCaseStudy from '../components/ProjectCaseStudy.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SupportingSystems from '../components/SupportingSystems.astro';
 import cobbImage from '../assets/images/projects/cobb-log-analyzer/analyze.png';
 import finbutlerImage from '../assets/images/projects/finbutler/overview.png';
 import peqaImage from '../assets/images/projects/peqa/identity.png';
@@ -39,6 +41,8 @@ const projectImages = {
         ))}
       </div>
     </section>
+    <SupportingSystems systems={portfolioData.supportingSystems} />
+    <OperatingStatement />
     <section id="experience"></section>
     <section id="contact"></section>
   </main>

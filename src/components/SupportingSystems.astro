@@ -1,0 +1,59 @@
+---
+import type { SupportingSystem } from '../data/portfolio';
+
+interface Props {
+  systems: SupportingSystem[];
+}
+
+const { systems } = Astro.props;
+const upstreamName = 'OpenAI Symphony specification';
+---
+
+<section class="supporting" aria-labelledby="supporting-title">
+  <header class="supporting__header shell">
+    <p class="eyebrow">Delivery systems</p>
+    <h2 id="supporting-title">Supporting systems</h2>
+    <p>
+      Delivery systems and infrastructure that make engineering work legible, reviewable, and
+      safe to move.
+    </p>
+  </header>
+  <div class="supporting__ledger shell">
+    {systems.map((system) => {
+      const attributionParts = system.attribution?.split(upstreamName);
+
+      return (
+        <article class={`supporting__row supporting__row--${system.id}`} aria-labelledby={`${system.id}-title`}>
+          <div class="supporting__identity">
+            <p class="supporting__label">{system.label} · {system.status}</p>
+            <h3 id={`${system.id}-title`}>{system.name}</h3>
+          </div>
+          <div class="supporting__detail">
+            <p class="supporting__description">{system.description}</p>
+            {system.attribution && system.upstreamReferenceUrl && attributionParts?.length === 2 ? (
+              <p class="supporting__attribution">
+                {attributionParts[0]}
+                <a href={system.upstreamReferenceUrl} target="_blank" rel="noreferrer">
+                  {upstreamName}
+                </a>
+                {attributionParts[1]}
+              </p>
+            ) : system.attribution ? (
+              <p class="supporting__attribution">{system.attribution}</p>
+            ) : null}
+            {system.evidence?.length ? (
+              <ul class="supporting__evidence" aria-label={`${system.name} evidence`}>
+                {system.evidence.map((item) => <li>{item}</li>)}
+              </ul>
+            ) : system.flow?.length ? (
+              <ol class="supporting__flow" aria-label={`${system.name} flow`}>
+                {system.flow.map((item) => <li>{item}</li>)}
+              </ol>
+            ) : null}
+            <p class="supporting__contribution">{system.contribution}</p>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>

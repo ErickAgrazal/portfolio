@@ -192,3 +192,21 @@ test('does not overflow at 320 pixels', async ({ page }) => {
 
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test('credits upstream work and explains the reviewer tunnel flow', async ({ page }) => {
+  await page.goto('/');
+
+  const systems = page.getByRole('region', { name: 'Supporting systems' });
+  await expect(systems.getByRole('heading', { name: 'PEQA OS' })).toBeVisible();
+  await expect(
+    systems.getByText('Production adaptation of the OpenAI Symphony specification.'),
+  ).toBeVisible();
+  await expect(systems.getByRole('link', { name: 'OpenAI Symphony specification' })).toHaveAttribute(
+    'href',
+    'https://github.com/openai/symphony',
+  );
+  await expect(
+    systems.getByRole('heading', { name: 'Agentic Reviewer + Tunnel Service' }),
+  ).toBeVisible();
+  await expect(systems.getByRole('listitem')).toHaveCount(8);
+});
