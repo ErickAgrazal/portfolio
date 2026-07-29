@@ -13,3 +13,22 @@ test('introduces Erick as a builder-leader', async ({ page }) => {
     }),
   ).toBeVisible();
 });
+
+test('ships canonical metadata and semantic landmarks', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://erickagrazal.com/',
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /Engineering leader, product builder, and professor in Panama/,
+  );
+  const jsonLd = page.locator('script[type="application/ld+json"]');
+  await expect(jsonLd).toHaveCount(1);
+  expect(await jsonLd.textContent()).toContain('"@type":"Person"');
+  await expect(page.getByRole('banner')).toBeAttached();
+  await expect(page.getByRole('main')).toBeVisible();
+  await expect(page.getByRole('contentinfo')).toBeAttached();
+});
