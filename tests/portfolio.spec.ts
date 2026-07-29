@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+declare global {
+  interface Window {
+    __sectionIndicatorCallback?: IntersectionObserverCallback;
+  }
+}
+
 test('introduces Erick as a builder-leader', async ({ page }) => {
   await page.goto('/');
 
@@ -51,5 +57,78 @@ test('provides keyboard-ready navigation and hero actions', async ({ page }) => 
   );
   await expect(page.locator('.hero__roles')).toHaveText(
     'Director of Engineering · Product builder · Professor',
+  );
+});
+
+test('keeps the highest-ratio section active across observer callbacks', async ({ page }) => {
+  await page.addInitScript(() => {
+    class MockIntersectionObserver {
+      constructor(callback: IntersectionObserverCallback) {
+        window.__sectionIndicatorCallback = callback;
+      }
+
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+    }
+
+    Object.defineProperty(window, 'IntersectionObserver', {
+      configurable: true,
+      writable: true,
+      value: MockIntersectionObserver,
+    });
+  });
+
+  await page.goto('/');
+
+  await page.evaluate(() => {
+    const callback = window.__sectionIndicatorCallback;
+    const work = document.getElementById('work');
+
+    if (!callback || !work) throw new Error('Section indicator was not initialized');
+
+    callback(
+      [{ target: work, isIntersecting: true, intersectionRatio: 0.7 }] as unknown as IntersectionObserverEntry[],
+      undefined as unknown as IntersectionObserver,
+    );
+  });
+  await expect(page.locator('[data-section-link="work"]')).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
+
+  await page.evaluate(() => {
+    const callback = window.__sectionIndicatorCallback;
+    const experience = document.getElementById('experience');
+
+    if (!callback || !experience) throw new Error('Experience section was not found');
+
+    callback(
+      [{ target: experience, isIntersecting: true, intersectionRatio: 0.4 }] as unknown as IntersectionObserverEntry[],
+      undefined as unknown as IntersectionObserver,
+    );
+  });
+  await expect(page.locator('[data-section-link="work"]')).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
+
+  await page.evaluate(() => {
+    const callback = window.__sectionIndicatorCallback;
+    const work = document.getElementById('work');
+
+    if (!callback || !work) throw new Error('Work section was not found');
+
+    callback(
+      [{ target: work, isIntersecting: false, intersectionRatio: 0 }] as unknown as IntersectionObserverEntry[],
+      undefined as unknown as IntersectionObserver,
+    );
+  });
+  await expect(page.locator('[data-section-link="experience"]')).toHaveAttribute(
+    'aria-current',
+    'location',
   );
 });

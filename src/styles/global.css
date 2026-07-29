@@ -97,9 +97,8 @@ a {
   z-index: 20;
   top: 0;
   color: var(--color-ink);
-  background: color-mix(in oklch, var(--color-mist) 94%, transparent);
+  background: var(--color-mist);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(0.75rem);
 }
 
 .site-header__inner {
@@ -228,7 +227,7 @@ a {
   max-width: 16rem;
   padding: 0.85rem 1rem;
   color: var(--color-paper);
-  background: var(--color-signal);
+  background: var(--color-deep);
   font-family: var(--font-mono);
   font-size: 0.7rem;
 }
