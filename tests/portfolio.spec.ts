@@ -342,17 +342,19 @@ test('reduced motion disables smooth scrolling', async ({ page }) => {
   );
 });
 
-test('site navigation and footer links meet the 44px touch-target requirement', async ({ page }) => {
+test('site navigation, footer, and standalone attribution links meet the 44px touch-target requirement', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  const controls = page.locator('.site-header__brand, .site-header__nav a, .site-footer a');
-  await expect(controls).toHaveCount(5);
+  const controls = page.locator(
+    '.site-header__brand, .site-header__nav a, .site-footer a, .supporting__attribution a',
+  );
+  await expect(controls).toHaveCount(6);
 
   const heights = await controls.evaluateAll((links) =>
     links.map((link) => link.getBoundingClientRect().height),
   );
-  expect(heights).toHaveLength(5);
+  expect(heights).toHaveLength(6);
   expect(heights.filter((height) => height < 44)).toEqual([]);
   for (const height of heights) {
     expect(height).toBeGreaterThanOrEqual(44);

@@ -519,6 +519,9 @@ a {
 }
 
 .supporting__attribution a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
   color: var(--color-ink);
   text-decoration-color: var(--color-ink);
   text-decoration-thickness: 0.12em;
