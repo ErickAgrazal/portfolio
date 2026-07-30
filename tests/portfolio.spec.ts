@@ -265,10 +265,8 @@ test('keeps archive disclosures native and only links configured source code', a
   await expect(closedSource.getByText('Closed source')).toBeVisible();
   await expect(closedSource.getByRole('link')).toHaveCount(0);
   const controlEds = archive.locator('details').filter({ hasText: 'Control EDS' });
-  await expect(controlEds.locator('a', { hasText: 'View source' })).toHaveAttribute(
-    'href',
-    'https://github.com/ErickAgrazal/control-de-estaciones',
-  );
+  await expect(controlEds.getByText('Closed source')).toBeVisible();
+  await expect(controlEds.getByRole('link')).toHaveCount(0);
 
   const firstDisclosure = archive.locator('details').first();
   await expect(firstDisclosure.locator('summary')).toHaveCSS('display', 'list-item');

@@ -298,8 +298,7 @@ export const portfolioData: PortfolioData = {
       name: 'Control EDS',
       summary: 'Centralized service-station contact and operational information.',
       technologies: ['Django', 'REST', 'PostgreSQL', 'JavaScript'],
-      sourceLabel: 'View source',
-      sourceUrl: 'https://github.com/ErickAgrazal/control-de-estaciones',
+      sourceLabel: 'Closed source',
     },
     {
       id: 'portfolio',
