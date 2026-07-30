@@ -342,15 +342,29 @@ test('reduced motion disables smooth scrolling', async ({ page }) => {
   );
 });
 
-test('primary navigation links meet the 44px touch-target requirement', async ({ page }) => {
+test('site navigation and footer links meet the 44px touch-target requirement', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  const heights = await page.locator('.site-header__nav a').evaluateAll((links) =>
+  const controls = page.locator('.site-header__brand, .site-header__nav a, .site-footer a');
+  await expect(controls).toHaveCount(5);
+
+  const heights = await controls.evaluateAll((links) =>
     links.map((link) => link.getBoundingClientRect().height),
   );
-  expect(heights).toHaveLength(3);
+  expect(heights).toHaveLength(5);
+  expect(heights.filter((height) => height < 44)).toEqual([]);
   for (const height of heights) {
     expect(height).toBeGreaterThanOrEqual(44);
   }
+});
+
+test('project honesty copy retains the 16px content-text floor', async ({ page }) => {
+  await page.goto('/');
+
+  const fontSize = await page.locator('.project__honesty').evaluate((element) =>
+    Number.parseFloat(getComputedStyle(element).fontSize),
+  );
+
+  expect(fontSize).toBeGreaterThanOrEqual(16);
 });

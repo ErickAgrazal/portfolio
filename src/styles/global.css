@@ -124,6 +124,7 @@ a {
   text-decoration: none;
 }
 
+.site-header__brand,
 .site-header__nav a {
   display: inline-flex;
   min-height: 2.75rem;
@@ -385,7 +386,7 @@ a {
   padding-top: 1.15rem;
   color: var(--color-mist-strong);
   border-top: 1px solid var(--reverse-line);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .project__link {
@@ -881,10 +882,6 @@ a {
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-}
-
-.site-footer a {
-  min-height: auto;
 }
 
 @media (hover: hover) and (pointer: fine) {
