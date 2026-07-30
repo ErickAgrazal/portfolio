@@ -1,11 +1,12 @@
 // @ts-expect-error -- This browser-only project intentionally omits Node type declarations.
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 // @ts-expect-error -- This browser-only project intentionally omits Node type declarations.
+import { tmpdir } from 'node:os';
+// @ts-expect-error -- This browser-only project intentionally omits Node type declarations.
 import { join } from 'node:path';
 // @ts-expect-error -- This browser-only project intentionally omits Node type declarations.
 import { pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { prepareSitesBuild } from '../../scripts/prepare-sites-build.mjs';
 
 const exists = async (path: string): Promise<boolean> => {
   try {
@@ -21,7 +22,7 @@ describe('Sites build preparation', () => {
   let distDir: string;
 
   beforeEach(async () => {
-    fixtureRoot = await mkdtemp('.sites-adapter-test-');
+    fixtureRoot = await mkdtemp(join(tmpdir(), 'sites-adapter-test-'));
     distDir = join(fixtureRoot, 'dist');
     await mkdir(join(distDir, '_assets'), { recursive: true });
     await writeFile(join(distDir, 'index.html'), '<h1>Portfolio</h1>');
@@ -33,6 +34,7 @@ describe('Sites build preparation', () => {
   });
 
   it('moves a flat Astro build under client and emits a forwarding ESM worker', async () => {
+    const { prepareSitesBuild } = await import('../../scripts/prepare-sites-build.mjs');
     await prepareSitesBuild(distDir);
 
     await expect(readFile(join(distDir, 'client', 'index.html'), 'utf8')).resolves.toBe(
@@ -68,6 +70,7 @@ describe('Sites build preparation', () => {
   });
 
   it.each(['client', 'server'])('rejects an existing top-level %s entry', async (entry) => {
+    const { prepareSitesBuild } = await import('../../scripts/prepare-sites-build.mjs');
     await mkdir(join(distDir, entry));
 
     await expect(prepareSitesBuild(distDir)).rejects.toThrow(entry);
