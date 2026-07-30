@@ -263,6 +263,7 @@ test('keeps archive disclosures native and only links configured source code', a
   );
 
   const firstDisclosure = archive.locator('details').first();
+  await expect(firstDisclosure.locator('summary')).toHaveCSS('display', 'list-item');
   await firstDisclosure.locator('summary').focus();
   await page.keyboard.press('Enter');
   await expect(firstDisclosure).toHaveAttribute('open', '');

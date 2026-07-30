@@ -19,9 +19,11 @@ const { projects } = Astro.props;
       {projects.map((project) => (
         <details class="archive__project">
           <summary>
-            <span class="archive__name">{project.name}</span>
-            <span class="archive__source">{project.sourceLabel}</span>
-            <span class="archive__technologies">{project.technologies.join(' · ')}</span>
+            <span class="archive__summary-grid">
+              <span class="archive__name">{project.name}</span>
+              <span class="archive__source">{project.sourceLabel}</span>
+              <span class="archive__technologies">{project.technologies.join(' · ')}</span>
+            </span>
           </summary>
           <div class="archive__detail">
             <p>{project.summary}</p>

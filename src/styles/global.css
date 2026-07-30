@@ -722,11 +722,7 @@ a {
 }
 
 .archive__project summary {
-  display: grid;
-  grid-template-columns: minmax(12rem, 0.8fr) minmax(8rem, 0.45fr) minmax(0, 1.2fr);
-  gap: 1rem clamp(1.25rem, 3vw, 3.5rem);
   min-height: 3rem;
-  align-items: center;
   padding: clamp(1.25rem, 2.3vw, 1.85rem) 0;
   cursor: pointer;
 }
@@ -738,6 +734,13 @@ a {
 
 .archive__project summary::-webkit-details-marker {
   color: var(--color-signal);
+}
+
+.archive__summary-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(8rem, 0.45fr) minmax(0, 1.2fr);
+  gap: 1rem clamp(1.25rem, 3vw, 3.5rem);
+  align-items: center;
 }
 
 .archive__name {
@@ -1023,7 +1026,7 @@ a {
   }
 
   .experience__row,
-  .archive__project summary,
+  .archive__summary-grid,
   .archive__detail,
   .contact__links {
     grid-template-columns: 1fr;
@@ -1033,7 +1036,7 @@ a {
     gap: 0.75rem;
   }
 
-  .archive__project summary {
+  .archive__summary-grid {
     padding-left: 0.15rem;
   }
 }
