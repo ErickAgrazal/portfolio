@@ -484,7 +484,7 @@ a {
 }
 
 .supporting__label {
-  color: var(--color-signal);
+  color: var(--color-deep);
 }
 
 .supporting__identity h3 {
@@ -512,7 +512,7 @@ a {
 
 .supporting__attribution a {
   color: var(--color-ink);
-  text-decoration-color: var(--color-signal);
+  text-decoration-color: var(--color-ink);
   text-decoration-thickness: 0.12em;
   text-underline-offset: 0.18em;
 }
@@ -547,7 +547,7 @@ a {
 
 .supporting__flow li::marker,
 .operating__practices li::marker {
-  color: var(--color-signal);
+  color: var(--color-deep);
   font-family: var(--font-mono);
   font-size: 0.78em;
   font-weight: 700;

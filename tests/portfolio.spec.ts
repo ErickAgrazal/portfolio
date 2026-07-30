@@ -197,7 +197,12 @@ test('credits upstream work and explains the reviewer tunnel flow', async ({ pag
   await page.goto('/');
 
   const systems = page.getByRole('region', { name: 'Supporting systems' });
-  await expect(systems.getByRole('heading', { name: 'PEQA OS' })).toBeVisible();
+  const peqaOs = systems.getByRole('article', { name: 'PEQA OS' });
+  const reviewerTunnel = systems.getByRole('article', {
+    name: 'Agentic Reviewer + Tunnel Service',
+  });
+
+  await expect(peqaOs.getByRole('heading', { name: 'PEQA OS' })).toBeVisible();
   await expect(
     systems.getByText('Production adaptation of the OpenAI Symphony specification.'),
   ).toBeVisible();
@@ -205,8 +210,12 @@ test('credits upstream work and explains the reviewer tunnel flow', async ({ pag
     'href',
     'https://github.com/openai/symphony',
   );
+  await expect(peqaOs.getByRole('list')).toHaveCount(1);
+  await expect(peqaOs.getByRole('list').getByRole('listitem')).toHaveCount(4);
   await expect(
-    systems.getByRole('heading', { name: 'Agentic Reviewer + Tunnel Service' }),
+    reviewerTunnel.getByRole('heading', { name: 'Agentic Reviewer + Tunnel Service' }),
   ).toBeVisible();
+  await expect(reviewerTunnel.getByRole('list')).toHaveCount(1);
+  await expect(reviewerTunnel.getByRole('list').getByRole('listitem')).toHaveCount(4);
   await expect(systems.getByRole('listitem')).toHaveCount(8);
 });
