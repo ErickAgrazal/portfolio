@@ -1,8 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import EarlierWorkArchive from '../components/EarlierWorkArchive.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
 import Hero from '../components/Hero.astro';
 import OperatingStatement from '../components/OperatingStatement.astro';
 import ProjectCaseStudy from '../components/ProjectCaseStudy.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SupportingSystems from '../components/SupportingSystems.astro';
 import cobbImage from '../assets/images/projects/cobb-log-analyzer/analyze.png';
@@ -21,30 +25,33 @@ const projectImages = {
 ---
 
 <BaseLayout {title} {description}>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <SiteHeader />
-  <main id="main">
-    <Hero profile={portfolioData.profile} />
-    <section class="work" id="work" aria-labelledby="work-title">
-      <header class="work__header shell">
-        <p class="eyebrow">Selected work</p>
-        <h2 id="work-title">Systems built for real handoffs.</h2>
-        <p>Three projects show product, platform, and domain depth without invented metrics.</p>
-      </header>
-      <div class="work__projects shell">
-        {portfolioData.flagships.map((project, index) => (
-          <ProjectCaseStudy
-            project={project}
-            image={projectImages[project.visualId]}
-            index={index}
-          />
-        ))}
-      </div>
-    </section>
-    <SupportingSystems systems={portfolioData.supportingSystems} />
-    <OperatingStatement />
-    <section id="experience"></section>
-    <section id="contact"></section>
-  </main>
-  <footer></footer>
+  <div id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main">
+      <Hero profile={portfolioData.profile} />
+      <section class="work" id="work" aria-labelledby="work-title">
+        <header class="work__header shell">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">Systems built for real handoffs.</h2>
+          <p>Three projects show product, platform, and domain depth without invented metrics.</p>
+        </header>
+        <div class="work__projects shell">
+          {portfolioData.flagships.map((project, index) => (
+            <ProjectCaseStudy
+              project={project}
+              image={projectImages[project.visualId]}
+              index={index}
+            />
+          ))}
+        </div>
+      </section>
+      <SupportingSystems systems={portfolioData.supportingSystems} />
+      <OperatingStatement />
+      <ExperienceTimeline entries={portfolioData.experiences} />
+      <EarlierWorkArchive projects={portfolioData.archive} />
+      <ContactSection contact={portfolioData.contact} />
+    </main>
+    <SiteFooter />
+  </div>
 </BaseLayout>

@@ -221,3 +221,49 @@ test('credits upstream work and explains the reviewer tunnel flow', async ({ pag
   await expect(reviewerFlow.locator('li')).toHaveCount(4);
   await expect(systems.getByRole('listitem')).toHaveCount(8);
 });
+
+test('shows concise experience and the approved archive', async ({ page }) => {
+  await page.goto('/');
+
+  const experience = page.getByRole('region', { name: 'Experience and teaching' });
+  await expect(experience.getByText('Director of Engineering')).toBeVisible();
+  await expect(experience.getByText('Associate Professor')).toBeVisible();
+
+  const archive = page.getByRole('region', { name: 'Earlier work' });
+  await expect(archive.locator('details')).toHaveCount(5);
+  await expect(archive).not.toContainText('Reparaciones');
+  await expect(archive).not.toContainText('Event Tracker and Crawler');
+  await expect(archive).not.toContainText('RPC Feed');
+});
+
+test('offers direct contact methods', async ({ page }) => {
+  await page.goto('/');
+  const contact = page.getByRole('region', { name: 'Let’s move something forward.' });
+  await expect(contact.getByRole('link', { name: 'erick@agrazal.com' })).toHaveAttribute(
+    'href',
+    'mailto:erick@agrazal.com',
+  );
+  await expect(contact.getByRole('link', { name: '+507 6788 8134' })).toHaveAttribute(
+    'href',
+    'tel:+50767888134',
+  );
+});
+
+test('keeps archive disclosures native and only links configured source code', async ({ page }) => {
+  await page.goto('/');
+
+  const archive = page.getByRole('region', { name: 'Earlier work' });
+  const closedSource = archive.getByText('SAP Reporter').locator('..').locator('..');
+  await expect(closedSource.getByText('Closed source')).toBeVisible();
+  await expect(closedSource.getByRole('link')).toHaveCount(0);
+  const controlEds = archive.locator('details').filter({ hasText: 'Control EDS' });
+  await expect(controlEds.locator('a', { hasText: 'View source' })).toHaveAttribute(
+    'href',
+    'https://github.com/ErickAgrazal/control-de-estaciones',
+  );
+
+  const firstDisclosure = archive.locator('details').first();
+  await firstDisclosure.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(firstDisclosure).toHaveAttribute('open', '');
+});
