@@ -210,12 +210,14 @@ test('credits upstream work and explains the reviewer tunnel flow', async ({ pag
     'href',
     'https://github.com/openai/symphony',
   );
-  await expect(peqaOs.getByRole('list')).toHaveCount(1);
-  await expect(peqaOs.getByRole('list').getByRole('listitem')).toHaveCount(4);
+  const peqaEvidence = peqaOs.locator('ul.supporting__evidence');
+  await expect(peqaEvidence).toHaveCount(1);
+  await expect(peqaEvidence.locator('li')).toHaveCount(4);
   await expect(
     reviewerTunnel.getByRole('heading', { name: 'Agentic Reviewer + Tunnel Service' }),
   ).toBeVisible();
-  await expect(reviewerTunnel.getByRole('list')).toHaveCount(1);
-  await expect(reviewerTunnel.getByRole('list').getByRole('listitem')).toHaveCount(4);
+  const reviewerFlow = reviewerTunnel.locator('ol.supporting__flow');
+  await expect(reviewerFlow).toHaveCount(1);
+  await expect(reviewerFlow.locator('li')).toHaveCount(4);
   await expect(systems.getByRole('listitem')).toHaveCount(8);
 });
