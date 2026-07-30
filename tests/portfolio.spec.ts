@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 declare global {
   interface Window {
@@ -267,4 +268,89 @@ test('keeps archive disclosures native and only links configured source code', a
   await firstDisclosure.locator('summary').focus();
   await page.keyboard.press('Enter');
   await expect(firstDisclosure).toHaveAttribute('open', '');
+});
+
+for (const viewport of [
+  { name: 'narrow phone', width: 320, height: 720 },
+  { name: 'phone', width: 390, height: 844 },
+  { name: 'tablet', width: 768, height: 1024 },
+  { name: 'desktop', width: 1440, height: 1000 },
+]) {
+  test(`${viewport.name} has no overflow or serious accessibility violations`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    const results = await new AxeBuilder({ page })
+      .disableRules(['color-contrast'])
+      .analyze();
+    expect(
+      results.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical'),
+    ).toEqual([]);
+  });
+}
+
+test('fragment links and informative images are valid', async ({ page }) => {
+  await page.goto('/');
+
+  const fragmentHrefs = await page.locator('a[href^="#"]').evaluateAll((links) =>
+    links.map((link) => link.getAttribute('href')).filter(Boolean),
+  );
+  for (const href of fragmentHrefs) {
+    expect(await page.locator(href!).count()).toBe(1);
+  }
+
+  const badImages = await page.locator('img').evaluateAll((images) =>
+    images.filter((image) => {
+      const img = image as HTMLImageElement;
+      return !img.alt || img.width === 0 || img.height === 0;
+    }).length,
+  );
+  expect(badImages).toBe(0);
+});
+
+test('configured external and contact links use safe schemes', async ({ page }) => {
+  await page.goto('/');
+
+  const hrefs = await page.locator('a[href]').evaluateAll((links) =>
+    links
+      .map((link) => link.getAttribute('href'))
+      .filter((href): href is string => Boolean(href) && !href!.startsWith('#')),
+  );
+
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) {
+    expect(href).toMatch(/^(https:\/\/|mailto:|tel:\+)/);
+  }
+  expect(hrefs).not.toContain('https://github.com/peqa-ai/cobb-log-analyzer');
+  expect(hrefs).not.toContain('https://github.com/peqa-ai/peqa-os');
+  expect(hrefs).not.toContain('https://github.com/peqa-ai/agentic-reviewer');
+  expect(hrefs).not.toContain('https://github.com/peqa-ai/tunnel-service');
+});
+
+test('reduced motion disables smooth scrolling', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  expect(await page.locator('html').evaluate((node) => getComputedStyle(node).scrollBehavior)).toBe(
+    'auto',
+  );
+});
+
+test('primary navigation links meet the 44px touch-target requirement', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const heights = await page.locator('.site-header__nav a').evaluateAll((links) =>
+    links.map((link) => link.getBoundingClientRect().height),
+  );
+  expect(heights).toHaveLength(3);
+  for (const height of heights) {
+    expect(height).toBeGreaterThanOrEqual(44);
+  }
 });
