@@ -32,40 +32,19 @@ test('ships canonical metadata and semantic landmarks', async ({ page }) => {
     'content',
     /Engineering leader, product builder, and professor in Panama/,
   );
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-    'content',
-    'https://erickagrazal.com/og.png',
-  );
-  await expect(page.locator('meta[property="og:image:type"]')).toHaveAttribute(
-    'content',
-    'image/png',
-  );
-  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
-    'content',
-    '1200',
-  );
-  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute(
-    'content',
-    '630',
-  );
-  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
-    'content',
-    'Erick Agrazal, engineering leader and product builder in Panama',
-  );
-  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
-    'content',
-    'https://erickagrazal.com/og.png',
-  );
-  await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute(
-    'content',
-    'Erick Agrazal, engineering leader and product builder in Panama',
-  );
   const jsonLd = page.locator('script[type="application/ld+json"]');
   await expect(jsonLd).toHaveCount(1);
   expect(await jsonLd.textContent()).toContain('"@type":"Person"');
   await expect(page.getByRole('banner')).toBeAttached();
   await expect(page.getByRole('main')).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeAttached();
+});
+
+test('omits unvalidated social image metadata', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveCount(0);
 });
 
 test('provides keyboard-ready navigation and hero actions', async ({ page }) => {
