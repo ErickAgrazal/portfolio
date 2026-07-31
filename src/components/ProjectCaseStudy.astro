@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectCaseStudy as Project } from '../data/portfolio';
+
+interface Props {
+  project: Project;
+  image: ImageMetadata;
+  index: number;
+}
+
+const { project, image, index } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+---
+
+<article class:list={['project', `project--${project.visualId}`]} aria-labelledby={`${project.id}-title`}>
+  <div class="project__number" aria-hidden="true">{number}</div>
+  <div class="project__copy">
+    <p class="eyebrow">{project.label} · {project.status}</p>
+    <h3 id={`${project.id}-title`}>{project.name}</h3>
+    <p class="project__summary">{project.summary}</p>
+    <dl class="project__definition">
+      <div><dt>Problem</dt><dd>{project.problem}</dd></div>
+      <div><dt>System</dt><dd>{project.system}</dd></div>
+    </dl>
+    <ul class="project__evidence" aria-label={`${project.name} evidence`}>
+      {project.evidence.map((item) => <li>{item}</li>)}
+    </ul>
+    <p class="project__contribution">{project.contribution}</p>
+    {project.id === 'cobb' && (
+      <p class="project__honesty">All power figures are estimates, not dyno-certified measurements.</p>
+    )}
+    {project.publicUrl && (
+      <a class="project__link" href={project.publicUrl} target="_blank" rel="noreferrer">
+        Visit {project.name}
+      </a>
+    )}
+  </div>
+  <figure class="project__visual">
+    <Image
+      src={image}
+      alt={project.imageAlt}
+      widths={[640, 960, 1280]}
+      sizes="(max-width: 55rem) 100vw, 52vw"
+    />
+  </figure>
+</article>

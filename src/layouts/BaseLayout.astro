@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/archivo';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import { twitterCardFor } from '../utils/social-meta';
+
+interface Props {
+  title: string;
+  description: string;
+  socialImage?: string;
+}
+
+const { title, description, socialImage } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const twitterCard = twitterCardFor(socialImage);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Erick Agrazal',
+  url: canonical.origin,
+  jobTitle: 'Engineering leader and product builder',
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'PA',
+  },
+  sameAs: [
+    'https://www.linkedin.com/in/erickagrazal/',
+    'https://github.com/ErickAgrazal/',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#dfe9e3" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta property="og:image" content={new URL(socialImage, canonical)} />}
+    {socialImage && <meta name="twitter:image" content={new URL(socialImage, canonical)} />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

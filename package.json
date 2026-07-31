@@ -1,0 +1,33 @@
+{
+  "name": "erick-agrazal-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=9.6.5"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "build:sites": "npm run build && node scripts/prepare-sites-build.mjs",
+    "preview": "astro preview",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "capture:cobb": "node scripts/capture-cobb-preview.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "astro": "7.1.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@axe-core/playwright": "4.12.1",
+    "@playwright/test": "1.62.0",
+    "echarts": "6.1.0",
+    "typescript": "6.0.2",
+    "vitest": "4.1.10"
+  }
+}

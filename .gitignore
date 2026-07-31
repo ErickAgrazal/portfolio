@@ -98,3 +98,15 @@ ENV/
 
 # Visual Studio Code
 .vscode/
+
+# Local brainstorming companion artifacts
+.superpowers/
+
+# Isolated implementation worktrees
+.worktrees/
+node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/
+.tmp/

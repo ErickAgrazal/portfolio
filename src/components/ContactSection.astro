@@ -1,0 +1,29 @@
+---
+import type { PortfolioData } from '../data/portfolio';
+
+interface Props {
+  contact: PortfolioData['contact'];
+}
+
+const { contact } = Astro.props;
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact__grid shell">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">Let’s move something forward.</h2>
+    </div>
+    <div class="contact__detail">
+      <p class="contact__lead">
+        If you’re building an agentic product, leading an engineering organization, securing a platform, or untangling a difficult system, I’d like to hear about it.
+      </p>
+      <ul class="contact__links" aria-label="Contact methods">
+        <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
+        <li><a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href={contact.github} target="_blank" rel="noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

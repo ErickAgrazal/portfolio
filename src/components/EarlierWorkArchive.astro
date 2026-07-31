@@ -1,0 +1,38 @@
+---
+import type { ArchiveProject } from '../data/portfolio';
+
+interface Props {
+  projects: ArchiveProject[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section class="archive" aria-labelledby="archive-title">
+  <div class="shell">
+    <header class="archive__header">
+      <p class="eyebrow">Selected earlier systems</p>
+      <h2 id="archive-title">Earlier work</h2>
+      <p>Five earlier systems, kept compact and available for context.</p>
+    </header>
+    <div class="archive__ledger">
+      {projects.map((project) => (
+        <details class="archive__project">
+          <summary>
+            <span class="archive__summary-grid">
+              <span class="archive__name">{project.name}</span>
+              <span class="archive__source">{project.sourceLabel}</span>
+              <span class="archive__technologies">{project.technologies.join(' · ')}</span>
+            </span>
+          </summary>
+          <div class="archive__detail">
+            <p>{project.summary}</p>
+            {project.sourceUrl && (
+              <a href={project.sourceUrl} target="_blank" rel="noreferrer">{project.sourceLabel}</a>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
