@@ -45,6 +45,10 @@ test('omits unvalidated social image metadata', async ({ page }) => {
 
   await expect(page.locator('meta[property="og:image"]')).toHaveCount(0);
   await expect(page.locator('meta[name="twitter:image"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary',
+  );
 });
 
 test('provides keyboard-ready navigation and hero actions', async ({ page }) => {
@@ -356,12 +360,15 @@ test('site navigation, footer, and standalone attribution links meet the 44px to
   );
   await expect(controls).toHaveCount(6);
 
-  const heights = await controls.evaluateAll((links) =>
-    links.map((link) => link.getBoundingClientRect().height),
+  const sizes = await controls.evaluateAll((links) =>
+    links.map((link) => {
+      const { width, height } = link.getBoundingClientRect();
+      return { width, height };
+    }),
   );
-  expect(heights).toHaveLength(6);
-  expect(heights.filter((height) => height < 44)).toEqual([]);
-  for (const height of heights) {
+  expect(sizes).toHaveLength(6);
+  for (const { width, height } of sizes) {
+    expect(width).toBeGreaterThanOrEqual(44);
     expect(height).toBeGreaterThanOrEqual(44);
   }
 });

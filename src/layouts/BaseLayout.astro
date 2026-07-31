@@ -3,6 +3,7 @@ import '@fontsource-variable/archivo';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
+import { twitterCardFor } from '../utils/social-meta';
 
 interface Props {
   title: string;
@@ -12,6 +13,7 @@ interface Props {
 
 const { title, description, socialImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const twitterCard = twitterCardFor(socialImage);
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -42,12 +44,12 @@ const person = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={twitterCard} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {socialImage && <meta property="og:image" content={new URL(socialImage, canonical)} />}
     {socialImage && <meta name="twitter:image" content={new URL(socialImage, canonical)} />}
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
     <slot />
